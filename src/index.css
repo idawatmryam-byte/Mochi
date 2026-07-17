@@ -93,44 +93,29 @@ body {
   text-align: center;
 }
 
-/* Creature */
+/* Creature (3D body, 2D face) */
 
-.creature {
-  width: 13rem;
-  height: 12rem;
+.creature3d {
+  width: min(22rem, 92vw);
+  height: 19rem;
   position: relative;
 }
 
-.creature-svg {
+.creature3d-canvas {
   width: 100%;
   height: 100%;
-  overflow: visible;
 }
 
-.creature-body {
-  fill: var(--creature-body);
-}
-
-.creature-ear {
-  fill: var(--creature-body);
-}
-
-.creature-cheek {
-  fill: var(--accent);
-  opacity: 0.7;
-}
-
-.creature-face {
-  fill: none;
-  stroke: var(--creature-line);
-  stroke-width: 3;
-  stroke-linecap: round;
+.creature3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .zzz {
   position: absolute;
-  top: -0.5rem;
-  right: 1rem;
+  top: 1.5rem;
+  right: 4rem;
   font-family: inherit;
   font-weight: 600;
   color: var(--text-soft);
@@ -163,87 +148,6 @@ body {
   100% {
     opacity: 0;
     transform: translateY(-1.2rem);
-  }
-}
-
-.creature.state-happy {
-  animation: bounce 1.6s ease-in-out infinite;
-}
-
-.creature.state-calm {
-  animation: sway 4s ease-in-out infinite;
-}
-
-.creature.state-sleepy {
-  animation: bob 3.6s ease-in-out infinite;
-}
-
-.creature.state-comforting {
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.creature.state-playful {
-  animation: wiggle 1s ease-in-out infinite;
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-0.6rem);
-  }
-}
-
-@keyframes sway {
-  0%,
-  100% {
-    transform: rotate(-1.5deg);
-  }
-  50% {
-    transform: rotate(1.5deg);
-  }
-}
-
-@keyframes bob {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-  }
-  50% {
-    transform: translateY(0.3rem) scale(0.99);
-  }
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    filter: brightness(1);
-    transform: scale(1);
-  }
-  50% {
-    filter: brightness(1.05);
-    transform: scale(1.02);
-  }
-}
-
-@keyframes wiggle {
-  0%,
-  100% {
-    transform: rotate(-3deg) translateY(0);
-  }
-  25% {
-    transform: rotate(2deg) translateY(-0.3rem);
-  }
-  75% {
-    transform: rotate(-2deg) translateY(-0.1rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .creature {
-    animation: none !important;
   }
 }
 

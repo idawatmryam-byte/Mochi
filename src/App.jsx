@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Creature from './components/Creature.jsx'
+import Creature3D from './components/Creature3D.jsx'
 import MoodCheckIn from './components/MoodCheckIn.jsx'
 import CareActions from './components/CareActions.jsx'
 import ResourcesFooter from './components/ResourcesFooter.jsx'
@@ -92,7 +92,7 @@ export default function App() {
       </button>
 
       <main className="app-main">
-        <Creature state={state} bump={bump} />
+        <Creature3D state={state} bump={bump} />
 
         <p className="creature-message">{greeting ?? message}</p>
 
